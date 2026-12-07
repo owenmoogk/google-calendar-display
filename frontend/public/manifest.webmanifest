@@ -1,0 +1,13 @@
+{
+  "name": "Calendar Display",
+  "short_name": "Calendar",
+  "start_url": "/google-calendar-display/",
+  "scope": "/google-calendar-display/",
+  "display": "fullscreen",
+  "background_color": "#ffffff",
+  "theme_color": "#1a73e8",
+  "icons": [
+    { "src": "/google-calendar-display/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/google-calendar-display/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
