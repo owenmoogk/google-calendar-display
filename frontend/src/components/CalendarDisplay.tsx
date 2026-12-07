@@ -38,9 +38,7 @@ import { MonthGrid } from './MonthGrid';
 import { SettingsPanel } from './SettingsPanel';
 import { TimeGrid } from './TimeGrid';
 
-/** Buttons fade after this long without a touch. */
-const HIDE_AFTER = 30_000;
-/** Then, after this long, the display goes back to today and its own view. */
+/** After this long without a touch, the display goes back to today and its own view. */
 const RESET_AFTER = 2 * 60_000;
 
 export function CalendarDisplay(props: {
@@ -62,14 +60,7 @@ export function CalendarDisplay(props: {
   /** Bumped to scroll and zoom the hours back to the configured ones. */
   const [resetKey, setResetKey] = useState(0);
 
-  const idle = useIdle(HIDE_AFTER);
   const longIdle = useIdle(RESET_AFTER);
-  const [veiled, setVeiled] = useState(false);
-  useEffect(() => {
-    if (idle && settings.autoHide && !settingsOpen && !selected) {
-      setVeiled(true);
-    }
-  }, [idle, settings.autoHide, settingsOpen, selected]);
   useEffect(() => {
     if (!longIdle) return;
     setAnchor(null);
@@ -125,9 +116,7 @@ export function CalendarDisplay(props: {
       <header className={classes.header}>
         <div className={classes.headerMain}>
           <h1 className={classes.title}>{viewTitle(view, range, shown)}</h1>
-          <div
-            className={`${classes.controls} ${veiled ? classes.hidden : ''}`}
-          >
+          <div className={classes.controls}>
             <button
               type="button"
               className={classes.iconButton}
@@ -188,9 +177,7 @@ export function CalendarDisplay(props: {
               <span className={classes.clockSuffix}>{format(now, 'a')}</span>
             )}
           </span>
-          <div
-            className={`${classes.controls} ${veiled ? classes.hidden : ''}`}
-          >
+          <div className={classes.controls}>
             {fullscreen.supported && (
               <button
                 type="button"
@@ -244,14 +231,6 @@ export function CalendarDisplay(props: {
         </div>
       </main>
 
-      {/* While the buttons are hidden, the first tap only brings them back. */}
-      {veiled && (
-        <div
-          className={classes.veil}
-          onClick={() => setVeiled(false)}
-          aria-hidden
-        />
-      )}
       {selected && (
         <EventPopup
           event={selected}

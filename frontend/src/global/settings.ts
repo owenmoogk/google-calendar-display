@@ -22,8 +22,6 @@ export type Settings = {
   theme: 'light' | 'dark';
   textSize: 'small' | 'medium' | 'large';
   clock24h: boolean;
-  /** Fade the buttons out after a while without a touch. */
-  autoHide: boolean;
 };
 
 const DEFAULTS: Settings = {
@@ -35,7 +33,6 @@ const DEFAULTS: Settings = {
   theme: 'light',
   textSize: 'medium',
   clock24h: false,
-  autoHide: true,
 };
 
 const KEY = 'gcal-display-settings-v1';

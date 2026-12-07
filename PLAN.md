@@ -113,8 +113,7 @@ Plain "Sign in with Google" still works in normal browsers.
 - **Settings panel**: view, calendar toggles (each calendar with its Google color, plus all /
   none; defaults to Google's own "selected" calendars), hours range, refresh interval,
   light / dark theme, sign out. All stored in localStorage, per device.
-- **Auto-hide**: on the iPad the controls fade out after 30 s without a touch; tap anywhere to
-  bring them back.
+- **Buttons always shown** (an auto-hide was tried and dropped: it got in the way of gestures).
 - **Back to today** after 2 min idle, if you navigated away.
 
 ### Staying current (the actual point)
@@ -193,7 +192,7 @@ Plain "Sign in with Google" still works in normal browsers.
 3. Backend: config, sessions + accounts, Google OAuth, pairing, calendar/event routes, cache,
    `DEV_LOGIN` fixtures.
 4. Frontend: session, API client, sign-in and `/link` pages (Mantine), pairing screen, display
-   shell (header, settings, auto-hide, refresh loop), time grid (day/week/upcoming), month
+   shell (header, settings, refresh loop), time grid (day/week/upcoming), month
    grid (two-week/month), event popup, legacy build and full-screen meta.
 5. Dockerfile, compose, deploy.sh, CI, README, `.claude/launch.json`.
 6. Check: `yarn lint`, `yarn typecheck`, `yarn build`, `docker build`, and a local run with

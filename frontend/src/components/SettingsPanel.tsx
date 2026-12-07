@@ -219,17 +219,6 @@ export function SettingsPanel(props: {
           />
         </Section>
 
-        <Section title="Buttons">
-          <Choice
-            value={settings.autoHide}
-            options={[
-              { value: true, label: 'Hide when idle' },
-              { value: false, label: 'Always show' },
-            ]}
-            onChange={(autoHide) => update({ autoHide })}
-          />
-        </Section>
-
         <Section title="Account">
           <p className={classes.hint}>
             Signed in as <b>{me?.email}</b>. These settings are saved on this
