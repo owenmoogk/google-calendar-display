@@ -27,6 +27,7 @@ import {
   useNow,
   useTicker,
 } from '@global/kiosk';
+import { useSwipe } from '@global/gestures';
 import { useSession } from '@global/session';
 import type { Settings, ViewName } from '@global/settings';
 import { VIEWS } from '@global/settings';
@@ -58,6 +59,8 @@ export function CalendarDisplay(props: {
   const [viewOverride, setViewOverride] = useState<ViewName | null>(null);
   const [selected, setSelected] = useState<DisplayEvent | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  /** Bumped to scroll and zoom the hours back to the configured ones. */
+  const [resetKey, setResetKey] = useState(0);
 
   const idle = useIdle(HIDE_AFTER);
   const longIdle = useIdle(RESET_AFTER);
@@ -73,6 +76,7 @@ export function CalendarDisplay(props: {
     setViewOverride(null);
     setSelected(null);
     setSettingsOpen(false);
+    setResetKey((key) => key + 1);
   }, [longIdle]);
 
   const view = viewOverride ?? settings.view;
@@ -103,6 +107,7 @@ export function CalendarDisplay(props: {
 
   const go = (direction: 1 | -1) =>
     setAnchor(stepAnchor(view, shown, direction));
+  const pagerRef = useSwipe(go);
   const openDay = (day: Date) => {
     setAnchor(day);
     setViewOverride('day');
@@ -137,6 +142,7 @@ export function CalendarDisplay(props: {
               onClick={() => {
                 setAnchor(null);
                 setViewOverride(null);
+                setResetKey((key) => key + 1);
               }}
             >
               Today
@@ -213,26 +219,29 @@ export function CalendarDisplay(props: {
         {status.loading && events.length === 0 && (
           <div className={classes.loadingBar} />
         )}
-        {view === 'month' || view === 'twoWeeks' ? (
-          <MonthGrid
-            days={days}
-            month={view === 'month' ? shown : undefined}
-            events={events}
-            now={now}
-            settings={settings}
-            onSelect={setSelected}
-            onDay={openDay}
-          />
-        ) : (
-          <TimeGrid
-            days={days}
-            events={events}
-            now={now}
-            settings={settings}
-            onSelect={setSelected}
-            onDay={openDay}
-          />
-        )}
+        <div ref={pagerRef} className={classes.pager}>
+          {view === 'month' || view === 'twoWeeks' ? (
+            <MonthGrid
+              days={days}
+              month={view === 'month' ? shown : undefined}
+              events={events}
+              now={now}
+              settings={settings}
+              onSelect={setSelected}
+              onDay={openDay}
+            />
+          ) : (
+            <TimeGrid
+              days={days}
+              events={events}
+              now={now}
+              settings={settings}
+              onSelect={setSelected}
+              onDay={openDay}
+              resetKey={resetKey}
+            />
+          )}
+        </div>
       </main>
 
       {/* While the buttons are hidden, the first tap only brings them back. */}

@@ -254,6 +254,15 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
+  overflow: hidden;
+}
+
+/* What a swipe moves (see useSwipe). */
+.pager {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 
 .loadingBar {
@@ -428,10 +437,83 @@
 
 .hoursBody {
   position: relative;
-  display: flex;
   flex: 1 1 auto;
   min-height: 0;
   border-top: 1px solid var(--line);
+}
+
+/* Absolutely placed so it has a definite height for scrolling in Safari 12. */
+.hoursViewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* iOS overlays its scrollbar; elsewhere one would misalign the day columns. */
+.hoursViewport::-webkit-scrollbar {
+  display: none;
+}
+
+.hoursViewport {
+  scrollbar-width: none;
+}
+
+/* The whole day; its height is set by useHourZoom. */
+.hoursCanvas {
+  position: relative;
+  display: flex;
+}
+
+.offscreenLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.offscreenColumn {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.offscreenMark {
+  position: absolute;
+  left: 50%;
+  display: flex !important;
+  align-items: center;
+  padding: 0.1em 0.6em 0.1em 0.45em !important;
+  border-radius: 1em;
+  background: var(--panel) !important;
+  color: var(--muted) !important;
+  box-shadow: 0 1px 4px rgba(60, 64, 67, 0.35);
+  font-size: 0.75em;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: auto;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+}
+
+.offscreenMark svg {
+  margin-right: 0.2em;
+}
+
+.markAbove {
+  top: 0.35em;
+}
+
+.markBelow {
+  bottom: 0.35em;
 }
 
 .hourLabel {
