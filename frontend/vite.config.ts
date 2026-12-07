@@ -6,7 +6,7 @@ import { defineConfig } from 'vite';
 import eslint from 'vite-plugin-eslint';
 
 // The backend's dev port; /auth and /api are proxied so dev runs on one origin.
-const BACKEND = 'http://localhost:8790';
+const BACKEND = 'http://localhost:8792';
 
 // The wall display is an iPad on iOS 12–14.
 const OLD_SAFARI = ['safari12', 'ios12'];

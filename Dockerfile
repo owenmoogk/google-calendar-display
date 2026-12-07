@@ -18,5 +18,5 @@ ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build /app/backend/dist ./dist
 USER node
-EXPOSE 8790
+EXPOSE 8792
 CMD ["node", "--enable-source-maps", "dist/server.js"]

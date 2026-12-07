@@ -10,7 +10,7 @@ export const APP_VERSION =
 
 const envSchema = z
   .object({
-    PORT: z.coerce.number().int().positive().default(8790),
+    PORT: z.coerce.number().int().positive().default(8792),
     HOST: z.string().default('127.0.0.1'),
     PUBLIC_URL: z.url(),
     FRONTEND_URL: z.url(),

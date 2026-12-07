@@ -13,7 +13,7 @@
 # file, secrets and tag are put back.
 set -eu
 
-PORT=8790
+PORT=8792
 IMAGE=ghcr.io/owenmoogk/google-calendar-display
 
 TAG="${SSH_ORIGINAL_COMMAND:-${1:-}}"

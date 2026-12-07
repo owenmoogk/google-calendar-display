@@ -50,7 +50,7 @@ Yarn workspaces:
 ```sh
 yarn install
 cp backend/.env.example backend/.env    # then fill in SESSION_KEY (command is in the file)
-yarn dev                                 # backend :8790 + frontend http://localhost:3000/google-calendar-display/
+yarn dev                                 # backend :8792 + frontend http://localhost:3000/google-calendar-display/
 ```
 
 The example `.env` runs without Google: "Sign in" logs you in as a fake user (`DEV_LOGIN`)
@@ -125,8 +125,8 @@ mkdir -p ~/google-calendar-display/data && cd ~/google-calendar-display
 cp <repo>/backend/deploy/deploy.sh . && chmod +x deploy.sh
 printf 'TAG=\nAPP_UID=%s\nAPP_GID=%s\n' "$(id -u)" "$(id -g)" > .env
 ```
-The container shares the host network and listens on `127.0.0.1:8790` (ical-display uses
-8789, the-compiler 8788). `data/` only holds sessions; losing it just signs displays out.
+The container shares the host network and listens on `127.0.0.1:8792` (learn-mcp uses 8787,
+the-compiler 8788, ical-display 8789, trip-prices 8790, nhl-fantasy 8791). `data/` only holds sessions; losing it just signs displays out.
 
 Add a **new** deploy key to `~/.ssh/authorized_keys` (a forced command is per key):
 ```
@@ -134,7 +134,7 @@ command="/home/USER/google-calendar-display/deploy.sh",no-port-forwarding,no-age
 ```
 
 ### 3. Cloudflare
-In the existing tunnel, add a public hostname `gcal.owenmoogk.com` → `http://localhost:8790`.
+In the existing tunnel, add a public hostname `gcal.owenmoogk.com` → `http://localhost:8792`.
 
 ### 4. This repo's settings
 - **Pages:** Source = *GitHub Actions*.

@@ -13,7 +13,7 @@ Decisions so far:
 - **Weeks start on Sunday** (Sun–Sat).
 - **Display settings are per device** (localStorage): view, hidden calendars and hours shown.
   The iPad and your phone can each show something different.
-- **Hosting:** backend `gcal.owenmoogk.com` on `127.0.0.1:8790`, image
+- **Hosting:** backend `gcal.owenmoogk.com` on `127.0.0.1:8792`, image
   `ghcr.io/owenmoogk/google-calendar-display`, workspaces `@gcal/shared`, `@gcal/backend` and
   `@gcal/frontend`.
 - **No editing.** It only reads calendars.
@@ -163,12 +163,12 @@ Plain "Sign in with Google" still works in normal browsers.
    the app.
 
 ## 5. Docker and deploy (same as ical-display)
-- `Dockerfile`: the same two-stage `node:22-alpine` build, exposing 8790.
+- `Dockerfile`: the same two-stage `node:22-alpine` build, exposing 8792.
 - `backend/deploy/compose.yaml`: project `google-calendar-display`, host network
-  `127.0.0.1:8790`, `./data:/data` (only `sessions.enc` now, since there's no calendar data
+  `127.0.0.1:8792`, `./data:/data` (only `sessions.enc` now, since there's no calendar data
   to keep), read-only root, `cap_drop: ALL`, healthcheck, `PUBLIC_URL=https://gcal.owenmoogk.com`,
   `FRONTEND_URL=https://owenmoogk.com/google-calendar-display/`, and `GOOGLE_CLIENT_ID` (not secret).
-- `backend/deploy/deploy.sh`: the same script, with `PORT=8790` and the new image name.
+- `backend/deploy/deploy.sh`: the same script, with `PORT=8792` and the new image name.
 - `ci.yml`: the same jobs (build, test, image, release with zips, Pages, backend deploy over
   the Cloudflare tunnel). The secrets bundle has `SESSION_KEY` and `GOOGLE_CLIENT_SECRET`.
 
@@ -181,7 +181,7 @@ Plain "Sign in with Google" still works in normal browsers.
    shows a "Google hasn't verified this app" screen at sign-in (click Advanced → continue),
    which is fine for personal use (up to 100 users).
 2. Server: `~/google-calendar-display/{data,.env,deploy.sh}` and a new deploy key with a forced command.
-3. Cloudflare tunnel: `gcal.owenmoogk.com` → `http://localhost:8790`.
+3. Cloudflare tunnel: `gcal.owenmoogk.com` → `http://localhost:8792`.
 4. Repo secrets and variables: `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`, `CF_ACCESS_CLIENT_ID`,
    `CF_ACCESS_CLIENT_SECRET`, `SESSION_KEY`, `GOOGLE_CLIENT_SECRET`; vars `DEPLOY_HOST`, `DEPLOY_USER`.
    Pages source = GitHub Actions.

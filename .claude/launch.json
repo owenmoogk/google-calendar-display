@@ -5,7 +5,7 @@
       "name": "backend",
       "runtimeExecutable": "yarn",
       "runtimeArgs": ["workspace", "@gcal/backend", "dev"],
-      "port": 8790
+      "port": 8792
     },
     {
       "name": "frontend",
