@@ -11,9 +11,6 @@
   },
   "dependencies": {
     "@gcal/shared": "*",
-    "@mantine/core": "^8.1.2",
-    "@mantine/hooks": "^8.1.2",
-    "@mantine/notifications": "8.1.2",
     "date-fns": "^4.4.0",
     "hono": "^4.13.20",
     "qrcode": "^1.5.4",
@@ -32,8 +29,6 @@
     "@vitejs/plugin-legacy": "^7.0.0",
     "@vitejs/plugin-react": "^4.6.0",
     "postcss": "^8.5.6",
-    "postcss-preset-mantine": "^1.18.0",
-    "postcss-simple-vars": "^7.0.1",
     "terser": "^5.43.1",
     "vite": "^7.0.2",
     "vite-plugin-eslint": "^1.8.1"

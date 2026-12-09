@@ -1,15 +1,3 @@
-import {
-  Alert,
-  Anchor,
-  Button,
-  Container,
-  Loader,
-  Paper,
-  Stack,
-  Text,
-  TextInput,
-  Title,
-} from '@mantine/core';
 import { normalizePairCode } from '@gcal/shared';
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
@@ -20,6 +8,8 @@ import { approvePairing, loginUrl } from '@api/auth';
 import { errorMessage } from '@api/client';
 import { ABOUT_URL, PRIVACY_URL } from '@global/config';
 import { useSession } from '@global/session';
+
+import classes from './Page.module.css';
 
 /**
  * Opened on a phone (from the display's QR code or by hand) to link a
@@ -48,103 +38,108 @@ export function LinkPage() {
 
   let body;
   if (session.status === 'loading') {
-    body = <Loader mx="auto" />;
+    body = <span className={classes.spinner} aria-label="Loading" />;
   } else if (session.status === 'offline') {
     body = (
-      <Alert color="red">
+      <div className={`${classes.alert} ${classes.alertRed}`} role="alert">
         The calendar server can’t be reached right now. Try again in a minute.
-      </Alert>
+      </div>
     );
   } else if (!me) {
     body = (
       <>
-        <Text>
+        <p>
           Sign in with the Google account whose calendars the display should
           show. You’ll come back here to confirm the code.
-        </Text>
-        <Button
-          component="a"
+        </p>
+        <a
+          className={`${classes.button} ${classes.buttonDefault}`}
           href={loginUrl()}
-          size="md"
-          variant="default"
-          leftSection={<FcGoogle size="1.3em" />}
         >
+          <FcGoogle size="1.3em" className={classes.buttonIcon} />
           Sign in with Google
-        </Button>
+        </a>
       </>
     );
   } else if (done) {
     body = (
       <>
-        <Alert color="green" title="Display linked">
+        <div className={`${classes.alert} ${classes.alertGreen}`} role="status">
+          <span className={classes.alertTitle}>Display linked</span>
           It will show your calendars in a few seconds.
-        </Alert>
-        <Button variant="default" onClick={() => setDone(false)}>
+        </div>
+        <button
+          type="button"
+          className={`${classes.button} ${classes.buttonDefault}`}
+          onClick={() => setDone(false)}
+        >
           Link another display
-        </Button>
+        </button>
       </>
     );
   } else {
     body = (
       <form
+        className={classes.stack}
         onSubmit={(event) => {
           event.preventDefault();
           void submit();
         }}
       >
-        <Stack>
-          <Text>
-            Enter the code shown on the display. It will show the calendars of{' '}
-            <b>{me.email}</b>.
-          </Text>
-          <TextInput
-            label="Code"
+        <p>
+          Enter the code shown on the display. It will show the calendars of{' '}
+          <b>{me.email}</b>.
+        </p>
+        <div>
+          <label className={classes.label} htmlFor="pair-code">
+            Code
+          </label>
+          <input
+            id="pair-code"
+            className={`${classes.input} ${error ? classes.inputError : ''}`}
             placeholder="K7Q-4MD"
             value={code}
             onChange={(event) => setCode(event.currentTarget.value)}
-            size="lg"
             autoCapitalize="characters"
             autoComplete="off"
-            styles={{ input: { letterSpacing: '0.2em', fontWeight: 600 } }}
-            error={error}
+            autoCorrect="off"
+            spellCheck={false}
+            aria-invalid={error ? true : undefined}
           />
-          <Button
-            type="submit"
-            size="md"
-            loading={saving}
-            disabled={normalizePairCode(code).length < 6}
+          {error && <div className={classes.fieldError}>{error}</div>}
+        </div>
+        <button
+          type="submit"
+          className={classes.button}
+          disabled={saving || normalizePairCode(code).length < 6}
+        >
+          {saving ? 'Linking…' : 'Link display'}
+        </button>
+        <p className={classes.muted}>
+          Not you?{' '}
+          <button
+            type="button"
+            className={classes.linkButton}
+            onClick={() => void logout()}
           >
-            Link display
-          </Button>
-          <Text size="sm" c="dimmed">
-            Not you?{' '}
-            <Anchor
-              component="button"
-              type="button"
-              onClick={() => void logout()}
-            >
-              Sign out
-            </Anchor>
-          </Text>
-        </Stack>
+            Sign out
+          </button>
+        </p>
       </form>
     );
   }
 
   return (
-    <Container size="sm" py="xl">
+    <div className={classes.page}>
       <Helmet>
         <title>Link a display · Calendar Display</title>
       </Helmet>
-      <Title order={2}>Link a display</Title>
-      <Paper>
-        <Stack>{body}</Stack>
-      </Paper>
-      <Text size="sm" c="dimmed" mt="md">
-        <Link to="/">Open the calendar on this device</Link> �{' '}
-        <Anchor href={ABOUT_URL}>About</Anchor> �{' '}
-        <Anchor href={PRIVACY_URL}>Privacy Policy</Anchor>
-      </Text>
-    </Container>
+      <h1 className={classes.title}>Link a display</h1>
+      <div className={classes.card}>{body}</div>
+      <p className={`${classes.muted} ${classes.footer}`}>
+        <Link to="/">Open the calendar on this device</Link> ·{' '}
+        <a href={ABOUT_URL}>About</a> · <a href={PRIVACY_URL}>Privacy Policy</a>
+      </p>
+    </div>
   );
 }

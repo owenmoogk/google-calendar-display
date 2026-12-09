@@ -7,7 +7,7 @@ import classes from './Display.module.css';
 import { PairingScreen } from './PairingScreen';
 
 /**
- * The wall display. Plain CSS throughout (no Mantine components), so it
+ * The wall display. Plain CSS throughout, so it
  * renders on the iPad's old Safari.
  */
 export function DisplayPage() {

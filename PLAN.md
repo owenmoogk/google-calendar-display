@@ -24,7 +24,7 @@ Decisions so far:
 |---|---|
 | `shared/` | `@gcal/shared`: zod schemas and API types (calendar, event, `Me`, pairing) |
 | `backend/` | Hono API, bundled by tsup into one file, `backend/dist/server.js` |
-| `frontend/` | Vite + React 19 + Mantine 8, served by GitHub Pages |
+| `frontend/` | Vite + React 19 with plain CSS modules, served by GitHub Pages |
 
 Copied as-is in spirit from ical-display (names changed): root `package.json` scripts (`dev`,
 `build`, `lint`, `typecheck`, `test`, `ver:*`), `tsconfig.base.json`, `eslint.config.mjs`,
@@ -137,16 +137,14 @@ Plain "Sign in with Google" still works in normal browsers.
 - `100vh` is wrong on iOS, so the app height comes from `window.innerHeight` into a CSS variable.
 
 ### Styling
-- **Mantine 8's CSS relies on `:where()` (Safari 14+) and flex `gap` (Safari 14.1+)**. On iOS 12–13
-  Mantine components render largely unstyled. So:
-  - **Mantine is used for the pages you use from a phone or laptop**: the sign-in landing page,
-    `/link` (confirm a display), the user menu, notifications, theme and color variables.
-  - **What the iPad shows is plain CSS modules** using only what Safari 12 supports (flexbox
-    with margins instead of `gap`, no `:where`, no `aspect-ratio`, no `inset`): the display, its
-    header and settings panel, the event popup and the pairing screen. Same file conventions as
-    `HeaderMenu.module.css` / `CalendarView.module.css`.
-  - If the iPad is actually on **iOS 14.5+**, I can move the settings panel and popups to
-    Mantine as well. Check Settings → General → About.
+- **No UI library.** Mantine 8 was used at first for the phone pages, but its `MantineProvider`
+  wrapped the whole app and calls `MediaQueryList.addEventListener` (Safari 14+), which threw
+  on iOS 12 and left a blank screen; its CSS also relies on `:where()` (Safari 14+) and flex
+  `gap` (Safari 14.1+). It was removed entirely.
+- **Every page is plain CSS modules** using only what Safari 12 supports (flexbox with margins
+  instead of `gap`, no `:where`, no `aspect-ratio`, no `inset`): `Display.module.css` for the
+  display, header, settings panel, event popup and pairing screen; `Page.module.css` for
+  `/link` and the 404 page.
 
 ### Full screen (what's possible on iPad Safari)
 1. **Add to Home Screen as a web app**: this is the real fix, and it works on every iOS
@@ -191,7 +189,7 @@ Plain "Sign in with Google" still works in normal browsers.
 2. `shared/` schemas and types.
 3. Backend: config, sessions + accounts, Google OAuth, pairing, calendar/event routes, cache,
    `DEV_LOGIN` fixtures.
-4. Frontend: session, API client, sign-in and `/link` pages (Mantine), pairing screen, display
+4. Frontend: session, API client, sign-in and `/link` pages, pairing screen, display
    shell (header, settings, refresh loop), time grid (day/week/upcoming), month
    grid (two-week/month), event popup, legacy build and full-screen meta.
 5. Dockerfile, compose, deploy.sh, CI, README, `.claude/launch.json`.

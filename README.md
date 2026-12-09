@@ -29,8 +29,8 @@ browser ──▶ gcal.owenmoogk.com (Cloudflare Tunnel → basement server)
   sign-in page opens outside it. So when signed out, the display shows a code and a QR code;
   open `/link` on your phone (or scan it), sign in, and enter the code. The display then gets
   its own session. Sessions slide, so a display in use never signs itself out.
-- **Old Safari:** the display is plain CSS that Safari 12 supports (Mantine's CSS needs Safari
-  14+, so Mantine is used for the `/link` page). The build lowers syntax to Safari 12 and adds
+- **Old Safari:** no UI library; every page is plain CSS that Safari 12 supports. (Mantine
+  was removed: it crashed iOS 12 to a blank screen, and its CSS needs Safari 14+.) The build lowers syntax to Safari 12 and adds
   the missing APIs with `@vitejs/plugin-legacy`.
 - **About and Privacy pages:** static HTML in `frontend/public/about/` and
   `frontend/public/privacy/`, which Google requires for the OAuth consent screen.
@@ -43,7 +43,7 @@ Yarn workspaces:
 |---|---|
 | `shared/` | `@gcal/shared`: API types, query and pairing-code schemas |
 | `backend/` | Hono API, bundled by tsup into one file, `backend/dist/server.js` |
-| `frontend/` | Vite + React 19 + Mantine 8, served by GitHub Pages |
+| `frontend/` | Vite + React 19 with plain CSS modules, served by GitHub Pages |
 
 ## Development
 
